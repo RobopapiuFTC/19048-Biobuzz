@@ -66,17 +66,21 @@ public class Robot {
         return s.getVelocity();
     }
     public void controls() {
-        i.direction = 1;
+        //i.direction = 1;
         slowmode = g1.right_trigger > 0.3;
         if(g1.yWasPressed()){
             i.intaking = true;
             i.moveRamp = true;
+            i.transfering = false;
+        }
+        if(g1.leftBumperWasPressed()){
+            i.direction=-i.direction;
         }
         if(g1.dpadUpWasPressed()){
             s.flywheelOffset=s.flywheelOffset+10;
         }
         if(g1.bWasPressed()){
-            sotm = !sotm;
+            f.setPose(new Pose(83,11.5,Math.toRadians(90)));
         }
         if(g1.dpadDownWasPressed()){
             s.flywheelOffset=s.flywheelOffset-10;
@@ -88,23 +92,28 @@ public class Robot {
             t.offset += Math.toRadians(1);
         }
         if(g1.xWasPressed()){
-            i.rotateRamp();
+            i.intaking = false;
+            i.IntStop();
         }
         if(g1.aWasPressed()){
             i.Transfer();
+        }
+
+        if(g1.rightBumperWasPressed()){
+            i.Flower=!i.Flower;
         }
 
     }
     public void poses(){
         currentPose=f.pose();
         predictedPose(currentPose,f.velocity().toVector2D());
-        direction();
+        //direction();
         shootTarget();
         movingGoal();
     }
     public void predictedPose(Pose current, Vector2D velocity) {
         predictedPose = new Pose(
-                current.y() + velocity.x() * tof,
+                current.x() + velocity.x() * tof,
                 current.y() + velocity.y() * tof,
                 current.heading()
         );
@@ -135,16 +144,17 @@ public class Robot {
     }
     public void shoot(Pose RobotPose) {
         s.activated=true;
-        dist = movingPose.distance(RobotPose);
+        dist = goalPose.distance(RobotPose);
         distance=dist;
         s.forDistance(dist);
-        t.face(movingPose,currentPose);
+        t.face(goalPose,RobotPose);
         t.automatic();
     }
     public void loop(){
         f.update();
         poses();
         controls();
+
     }
     public void rPeriodic(){
         loop();

@@ -23,8 +23,8 @@ public class Intake {
     public Timer timer;
 
     public double direction = 1,ramppos;
-    public boolean rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
-    public double rampposition, latchclosedpos,lastdirection,closedpos=0.8, openpos=0.40,rampFront=0.3,rampBack = 0.61,flowerUp = 0.6, flowerDown = 0.2;
+    public boolean Flower=false,rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
+    public double rampposition, latchclosedpos,lastdirection,closedpos=0.75,rampFront=0.3,rampBack = 0.61,flowerUp = 0.1, flowerDown = 0.54;
 
     public Intake(HardwareMap hwMap){
         intake= hwMap.get(DcMotorEx.class, "intake");
@@ -36,12 +36,14 @@ public class Intake {
         latch.setPosition(closedpos);
         ramp.setPosition(rampFront);
         timer=new Timer();
-
+        direction=1;
     }
     public void loop(){
+        Flowering();
         setRamp();
         setMoveRamp();
         intake();
+        Transfering();
     }
     public void setPowerF(double power){
         intake.setPower(power);
@@ -60,24 +62,40 @@ public class Intake {
     public void latchclose(){
         latch.setPosition(closedpos);
     }
-    public void latchopen(){
-        latch.setPosition(openpos);
-    }
+
     public void setMoveRamp(){
         if(!moving) return;
         if(getFA() > 3){
             moveRamp = false;
+            lastdirection = 1;
             ramp.setPosition(rampFront);
         }
         else if(getRA() > 3){
             moveRamp = false;
+            lastdirection = -1;
             ramp.setPosition(rampBack);
         }
     }
+    public void Flowering(){
+        if(Flower){
+            flower.setPosition(flowerDown);
+        }
+        else{
+            flower.setPosition(flowerUp);
+        }
+    }
+
     public void setRamp(){
         if(!moveRamp) return;
-        if(direction == 1) ramp.setPosition(rampFront);
-        else ramp.setPosition(rampBack);
+        if(!intaking) return;
+        if(direction == 1){
+            ramp.setPosition(rampFront);
+            lastdirection = 1;
+        }
+        else {
+            ramp.setPosition(rampBack);
+            lastdirection = -1;
+        }
     }
     public void rotateRamp(){
         if(getRP() == rampFront) ramp.setPosition(rampBack);
@@ -97,24 +115,33 @@ public class Intake {
         }
 
     }
-    public void Transfer(){
+    public void latchopen(){
+        if(lastdirection == 1)latch.setPosition(closedpos-0.25);
+        else latch.setPosition(closedpos+0.25);
+    }
+  /*  public void Transfer(){
         intaking = false;
         transfering = true;
         ok = true;
-        latchopen();
+        if(direction==1){
+            latch.setPosition(closedpos+0.2);
+        }
+        else{
+            latch.setPosition(closedpos-0.2);
+        }
         Shooting();
         timer.reset();
-    }
+    } */
     public void Transfering(){
         if(!transfering)return;
-        if(timer.seconds()>0.3 && timer.seconds()<0.4){
+        if(timer.seconds()>0.5 && timer.seconds()<0.6){
             IntStop();
             if(ok){
                 rotateRamp();
                 ok=false;
             }
         }
-        if(timer.seconds()>0.4){
+        if(timer.seconds()>0.6){
             intake.setPower(1);
             rearIntake.setPower(1);
         }
@@ -123,9 +150,17 @@ public class Intake {
         intake.setPower(0);
         rearIntake.setPower(0);
     }
+    public void Transfer(){
+        //transfering = true;
+        ok = true;
+        latchopen();
+        Shooting();
+        timer.reset();
+    }
     public void Shooting(){
         moving = false;
         moveRamp = false;
+        intaking = false;
         intake.setPower(1);
         rearIntake.setPower(1);
     }

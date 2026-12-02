@@ -27,15 +27,15 @@ public class Shooter {
     double anglemax = 0.85;
     public double flywheelOffset=0;
     public static List<ShotSample> samples = Arrays.asList(
-            new ShotSample(20, 1400, 0.65, 0.85),
-            new ShotSample(25, 1500, 0.65, 0.85),
-            new ShotSample(30, 1600, 0.65, 0.85),
-            new ShotSample(35, 1700, 0.65, 0.85),
-            new ShotSample(40, 1800, 0.65, 0.85),
-            new ShotSample(45, 1900, 0.6, 0.85),
-            new ShotSample(50, 1900, 0.6, 0.85),
-            new ShotSample(55, 1950, 0.6, 0.85),
-            new ShotSample(60, 2000, 0.6, 0.85)
+            new ShotSample(20, 1200, 0.63, 0.85),
+            new ShotSample(25, 1300, 0.63, 0.85),
+            new ShotSample(30, 1350, 0.63, 0.85),
+            new ShotSample(35, 1350, 0.63, 0.85),
+            new ShotSample(40, 1400, 0.63, 0.85),
+            new ShotSample(45, 1500, 0.55, 0.85),
+            new ShotSample(50, 1600, 0.55, 0.85),
+            new ShotSample(55, 1750, 0.55, 0.85),
+            new ShotSample(60, 1800, 0.55, 0.85)
     );
 
     public Shooter(HardwareMap h) {
@@ -44,7 +44,7 @@ public class Shooter {
         Shooter2.setDirection(DcMotorSimple.Direction.REVERSE);
         hood = h.get(Servo.class, "SVD");
         hood.setDirection(Servo.Direction.REVERSE);
-        //hood.setPosition(0.6);
+        hood.setPosition(0.65);
 
 
     }
