@@ -11,8 +11,11 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -35,10 +38,23 @@ public class AutoBlue extends LinearOpMode {
     private final Pose point4Start = poseFactory.of(131.2048, 97.4241, 170);
     private final Pose point4 = poseFactory.of(102.2521, 132.9806, 90);
     private final Pose point5 = poseFactory.of(133.3807, 42.6453, 90);
+    private Timer timer;
+    Robot r;
+    //Robot r=new Robot(hardwareMap,follower,gamepad1, true, start);
 
     // Autonomous routine
+
+
+
+
     public Command autoRoutine() {
         return sequential(
+                instant(() ->{
+                    r.poses();
+                    r.i.latchopen();
+                    r.i.Transfer();
+                    r.t.face(r.HiveLine, follower.pose());
+                        }),
                 follow(follower, path1()),
                 follow(follower, path2()),
                 follow(follower, path3()),
@@ -53,6 +69,7 @@ public class AutoBlue extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         Robot r = new Robot(hardwareMap,follower,gamepad1, true, start);
         follower.setPose(start);
+
         follower.update();
 
         waitForStart();
