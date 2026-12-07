@@ -4,6 +4,7 @@ import static com.pedropathing.utils.Utils.clamp;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -12,11 +13,13 @@ import com.qualcomm.robotcore.hardware.Servo;
 import java.util.Arrays;
 import java.util.List;
 import kotlin.jvm.internal.ShortSpreadBuilder;
+
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.TestsAndUtilities.ShotSample;
 
 public class Shooter {
 
-    public static double kS = 0.106135, kV = 0.00035, kP = 0.0039;
+    public static double kS = 0.106135, kV = 0.00035, kP = 0.0037;
     public static double tof = 0.25;
     public boolean activated;
     double t;
@@ -45,6 +48,8 @@ public class Shooter {
         hood = h.get(Servo.class, "SVD");
         hood.setDirection(Servo.Direction.REVERSE);
         hood.setPosition(0.65);
+        Shooter1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        Shooter2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
 
     }
@@ -82,6 +87,9 @@ public class Shooter {
 
     public void setTarget(double velocity) {
         t = velocity;
+    }
+    public double ShooterA(){
+        return Shooter1.getCurrent(CurrentUnit.AMPS);
     }
 
     private ShotSample lookupShot(double d) {

@@ -50,6 +50,8 @@ public class Robot {
         s=new Shooter(this.h);
         this.startingPose = startingPose;
         pinpoint = h.get(GoBildaPinpointDriver.class, "pinpoint");
+        s.flywheelOffset=-200;
+        t.offset=-Math.toRadians(3);
     }
     public void tInit(){
         if(endPose == null) f.setPose(startingPose);

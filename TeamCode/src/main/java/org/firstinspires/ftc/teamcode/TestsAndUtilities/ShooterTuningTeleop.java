@@ -34,7 +34,7 @@ public class ShooterTuningTeleop extends OpMode {
     private boolean prevDown = false;
     private boolean prevRight = false;
     private boolean prevLeft = false;
-    public static Pose startPose = new Pose(93.7, 9.9, Math.toRadians(90));
+    public static Pose startPose =  new Pose(130, 8, Math.toRadians(0));
 
     @Override
     public void init() {

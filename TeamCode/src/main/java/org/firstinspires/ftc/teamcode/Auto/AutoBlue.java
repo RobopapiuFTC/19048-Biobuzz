@@ -12,6 +12,7 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -29,15 +30,18 @@ public class AutoBlue extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(87.1435, 133.4205, 0);
+    private final Pose start = poseFactory.of(86.805, 133.0819, 0);
     private final Pose point1 = poseFactory.of(132.9, 133.3852, 0);
     private final Pose point2Start = poseFactory.of(132.9, 133.3852, 0);
-    private final Pose point2 = poseFactory.of(95.4, 12.28, 90);
-    private final Pose point3Start = poseFactory.of(93.8822, 9.0609, 90);
-    private final Pose point3 = poseFactory.of(126.8, 95.42, 180);
-    private final Pose point4Start = poseFactory.of(131.2048, 97.4241, 170);
-    private final Pose point4 = poseFactory.of(102.2521, 132.9806, 90);
-    private final Pose point5 = poseFactory.of(133.3807, 42.6453, 90);
+    private final Pose point2 = poseFactory.of(94.7285, 18.7086, 90);
+    private final Pose point3 = poseFactory.of(94.5356, 11.7356, 88.415);
+    private final Pose point4Start = poseFactory.of(94.5356, 11.7356, 90);
+    private final Pose point4 = poseFactory.of(124.6037, 94.716, 180);
+    private final Pose point5 = poseFactory.of(128.9592, 94.757, -179.4606);
+    private final Pose point6Start = poseFactory.of(128.9592, 94.757, 170);
+    private final Pose point6 = poseFactory.of(102.2521, 132.9806, 90);
+    private final Pose point7 = poseFactory.of(133.9405, 41.1729, 90);
+
     private Timer timer;
     Robot r;
     //Robot r=new Robot(hardwareMap,follower,gamepad1, true, start);
@@ -45,21 +49,96 @@ public class AutoBlue extends LinearOpMode {
     // Autonomous routine
 
 
-
-
     public Command autoRoutine() {
         return sequential(
-                instant(() ->{
-                    r.poses();
-                    r.i.latchopen();
-                    r.i.Transfer();
-                    r.t.face(r.HiveLine, follower.pose());
-                        }),
+                waitMs(1500),
+                race(
+                        waitMs(2000),
+                        infinite(() -> {
+                            r.poses();
+                            r.i.direction = 1;
+                            r.i.lastdirection=1;
+                            r.i.latchopen();
+                            r.i.Transfer();
+                            r.shoot(follower.pose());
+                        })
+                ),
+                instant(() -> r.i.intaking=true),
                 follow(follower, path1()),
+                waitMs(500),
+                instant(() -> r.i.IntStop()),
                 follow(follower, path2()),
+                race(
+                        waitMs(2000),
+                        infinite(() -> {
+                            r.poses();
+                            r.i.direction = 1;
+                            r.i.intaking=true;
+                            r.i.intake();
+                        })
+                ),
+                instant(()->r.i.transfering=false),
+                instant(()->r.i.intaking=true),
+                race(
+                        waitMs(2000),
+                        infinite(() -> {
+                            r.poses();
+                            r.i.direction = -1;
+                            r.i.lastdirection=-1;
+                            r.i.Flower=true;
+                            r.i.intaking=true;
+                            r.i.intake();
+                        })
+                ),
                 follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5())
+                waitMs(700),
+                instant(()->r.i.intaking=false),
+                instant(()->r.i.IntStop()),
+                race(
+                        waitMs(2000),
+                        infinite(() -> {
+                            r.poses();
+                            r.i.direction = 1;
+                            r.i.lastdirection=1;
+                            r.i.latchopen();
+                            r.i.transfering=true;
+                            r.shoot(follower.pose());
+                        })
+                ),
+                parallel(
+                        follow(follower, path4()),
+                        sequential(
+                                waitMs(500),
+                                instant(()->r.i.Flower=false)
+                        )
+                ),
+                instant(()->r.i.Flower=true),
+                instant(()->r.i.intaking=true),
+                instant(()->r.i.intake()),
+                follow(follower, path5()),
+                waitMs(700),
+                parallel(
+                        follow(follower, path6()),
+                        sequential(
+                                waitMs(500),
+                                instant(()->r.i.Flower=false),
+                                instant(()->r.i.intaking=false)
+                        )
+                ),
+                race(
+                        waitMs(2000),
+                        infinite(() -> {
+                            r.poses();
+                            r.i.direction = 1;
+                            r.i.lastdirection=1;
+                            r.i.latchopen();
+                            r.i.transfering=true;
+                            r.shoot(follower.pose());
+                        })
+                ),
+                instant(()->r.i.IntStop()),
+                instant(()->r.i.transfering=false),
+                follow(follower, path7())
         );
     }
 
@@ -67,7 +146,7 @@ public class AutoBlue extends LinearOpMode {
     public void runOpMode() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        Robot r = new Robot(hardwareMap,follower,gamepad1, true, start);
+        r = new Robot(hardwareMap, follower, gamepad1, true, start);
         follower.setPose(start);
 
         follower.update();
@@ -78,7 +157,7 @@ public class AutoBlue extends LinearOpMode {
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
-
+            r.rPeriodic();
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
@@ -93,6 +172,7 @@ public class AutoBlue extends LinearOpMode {
         }
     }
 
+
     public Path path1() {
         return Paths.line(start, point1).linear(start, point1);
     }
@@ -102,7 +182,7 @@ public class AutoBlue extends LinearOpMode {
     }
 
     public Path path3() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
+        return Paths.line(point2, point3).reverseTangent();
     }
 
     public Path path4() {
@@ -110,6 +190,14 @@ public class AutoBlue extends LinearOpMode {
     }
 
     public Path path5() {
-        return Paths.line(point4, point5).constant(point5);
+        return Paths.line(point4, point5).reverseTangent();
+    }
+
+    public Path path6() {
+        return Paths.line(point6Start, point6).linear(point6Start, point6);
+    }
+
+    public Path path7() {
+        return Paths.line(point6, point7).constant(point7);
     }
 }

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Systems;
 
 import com.pedropathing.utils.Timer;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -24,11 +25,13 @@ public class Intake {
 
     public double direction = 1,ramppos;
     public boolean Flower=false,rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
-    public double rampposition, latchclosedpos,lastdirection,closedpos=0.75,rampFront=0.3,rampBack = 0.61,flowerUp = 0.1, flowerDown = 0.54;
+    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.61,flowerUp = 0.1, flowerDown = 0.54;
 
     public Intake(HardwareMap hwMap){
         intake= hwMap.get(DcMotorEx.class, "intake");
         rearIntake= hwMap.get(DcMotorEx.class, "rintake");
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        rearIntake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         ramp= hwMap.get(Servo.class, "ramp");
         latch=hwMap.get(Servo.class, "latch");
         flower = hwMap.get(Servo.class, "flower");
