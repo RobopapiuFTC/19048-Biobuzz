@@ -157,7 +157,9 @@ public class AutoBlue extends LinearOpMode {
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
-            r.rPeriodic();
+            r.i.loop();
+            r.s.loop();
+            r.t.loop();
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
