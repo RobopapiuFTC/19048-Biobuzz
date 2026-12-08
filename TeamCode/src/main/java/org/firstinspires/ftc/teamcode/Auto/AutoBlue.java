@@ -51,19 +51,16 @@ public class AutoBlue extends LinearOpMode {
 
     public Command autoRoutine() {
         return sequential(
-               // instant(()->r.t.face(r.HiveLine, follower.pose())),
-
                 waitMs(1500),
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            r.t.face(r.HiveLine, follower.pose());
-                            r.t.offset=Math.toRadians(0);
+                            r.poses();
                             r.i.direction = 1;
                             r.i.lastdirection=1;
                             r.i.latchopen();
                             r.i.Transfer();
-                            //r.shoot(follower.pose());
+                            r.shoot(follower.pose());
                         })
                 ),
                 instant(() -> r.i.intaking=true),
@@ -74,7 +71,7 @@ public class AutoBlue extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            //r.poses();
+                            r.poses();
                             r.i.direction = 1;
                             r.i.intaking=true;
                             r.i.intake();
@@ -85,7 +82,7 @@ public class AutoBlue extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            //r.poses();
+                            r.poses();
                             r.i.direction = -1;
                             r.i.lastdirection=-1;
                             r.i.Flower=true;
@@ -100,13 +97,12 @@ public class AutoBlue extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            //r.poses();
+                            r.poses();
                             r.i.direction = 1;
-                            r.t.offset=Math.toRadians(3);
                             r.i.lastdirection=1;
                             r.i.latchopen();
                             r.i.transfering=true;
-                            //r.shoot(follower.pose());
+                            r.shoot(follower.pose());
                         })
                 ),
                 parallel(
@@ -132,13 +128,12 @@ public class AutoBlue extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            //r.poses();
+                            r.poses();
                             r.i.direction = 1;
-                            r.t.offset=Math.toRadians(0);
                             r.i.lastdirection=1;
                             r.i.latchopen();
                             r.i.transfering=true;
-                            //r.shoot(follower.pose());
+                            r.shoot(follower.pose());
                         })
                 ),
                 instant(()->r.i.IntStop()),
@@ -162,11 +157,7 @@ public class AutoBlue extends LinearOpMode {
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
-            r.s.loop();
-            r.i.loop();
-            r.t.loop();
-            r.poses();
-            r.shoot(follower.pose());
+            r.rPeriodic();
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
