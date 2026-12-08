@@ -44,6 +44,8 @@ public class TeleOP extends OpMode {
         telemetry.addData("Forward",r.i.direction);
         telemetry.addData("Distance ", r.distance);
         telemetry.addData("Flywheel Velocity ", r.getShooterVelocity());
+        telemetry.addData("target velocity", r.s.getTarget());
+        telemetry.addData("offset", r.s.flywheelOffset);
         telemetry.addData("Front Amps ", r.i.getFA());
         telemetry.addData("Rear Amps ", r.i.getRA());
         telemetry.addData("Shooter Amps", r.s.ShooterA());

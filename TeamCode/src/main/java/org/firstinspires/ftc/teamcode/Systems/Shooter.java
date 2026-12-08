@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Systems;
 
 import static com.pedropathing.utils.Utils.clamp;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -16,10 +17,10 @@ import kotlin.jvm.internal.ShortSpreadBuilder;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.TestsAndUtilities.ShotSample;
-
+@Config
 public class Shooter {
 
-    public static double kS = 0.106135, kV = 0.00035, kP = 0.0037;
+    public static double kS = 0.106135, kV = 0.00033, kP = 0.0037;
     public static double tof = 0.25;
     public boolean activated;
     double t;
@@ -34,11 +35,11 @@ public class Shooter {
             new ShotSample(25, 1300, 0.63, 0.85),
             new ShotSample(30, 1350, 0.63, 0.85),
             new ShotSample(35, 1350, 0.63, 0.85),
-            new ShotSample(40, 1400, 0.63, 0.85),
-            new ShotSample(45, 1500, 0.55, 0.85),
+            new ShotSample(40, 1400+170, 0.63, 0.85),
+            new ShotSample(45, 1500+170, 0.55, 0.85),
             new ShotSample(50, 1600, 0.55, 0.85),
-            new ShotSample(55, 1750, 0.55, 0.85),
-            new ShotSample(60, 1800, 0.55, 0.85)
+            new ShotSample(55, 1750, 0.58, 0.85),
+            new ShotSample(60, 1800, 0.58, 0.85)
     );
 
     public Shooter(HardwareMap h) {
