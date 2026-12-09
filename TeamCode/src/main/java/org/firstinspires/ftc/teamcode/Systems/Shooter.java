@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.TestsAndUtilities.ShotSample;
 @Config
 public class Shooter {
 
-    public static double kS = 0.106135, kV = 0.00033, kP = 0.0037;
+    public static double kS = 0.106135, kV = 0.00033, kP = 0.004;
     public static double tof = 0.25;
     public boolean activated;
     double t;

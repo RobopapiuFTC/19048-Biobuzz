@@ -33,12 +33,12 @@ public class AutoBlue extends LinearOpMode {
     private final Pose start = poseFactory.of(86.805, 133.0819, 0);
     private final Pose point1 = poseFactory.of(132.9, 133.3852, 0);
     private final Pose point2Start = poseFactory.of(132.9, 133.3852, 0);
-    private final Pose point2 = poseFactory.of(94.7285, 18.7086, 90);
-    private final Pose point3 = poseFactory.of(94.5356, 11.7356, 88.415);
-    private final Pose point4Start = poseFactory.of(94.5356, 11.7356, 90);
-    private final Pose point4 = poseFactory.of(124.6037, 94.716, 180);
-    private final Pose point5 = poseFactory.of(128.9592, 94.757, -179.4606);
-    private final Pose point6Start = poseFactory.of(128.9592, 94.757, 170);
+    private final Pose point2 = poseFactory.of(94.5593, 21.586, 90);
+    private final Pose point3 = poseFactory.of(94.5356, 15.6285, 89.7722);
+    private final Pose point4Start = poseFactory.of(94.5356, 15.6285, 90);
+    private final Pose point4 = poseFactory.of(121.0493, 94.5467, 180);
+    private final Pose point5 = poseFactory.of(126.7588, 94.5877, -179.5885);
+    private final Pose point6Start = poseFactory.of(126.7588, 94.5877, -179.5885);
     private final Pose point6 = poseFactory.of(102.2521, 132.9806, 90);
     private final Pose point7 = poseFactory.of(133.9405, 41.1729, 90);
 
@@ -53,7 +53,7 @@ public class AutoBlue extends LinearOpMode {
         return sequential(
                 // instant(()->r.t.face(r.HiveLine, follower.pose())),
 
-                waitMs(1500),
+                waitMs(750),
                 race(
                         waitMs(2000),
                         infinite(() -> {
@@ -67,21 +67,27 @@ public class AutoBlue extends LinearOpMode {
                         })
                 ),
                 instant(() -> r.i.intaking=true),
+                instant(()->Constants.foresightConfig.maxPathSpeed.set(0.4)),
                 follow(follower, path1()),
+                instant(()->Constants.foresightConfig.maxPathSpeed.set(1.0)),
                 waitMs(500),
                 instant(() -> r.i.IntStop()),
                 follow(follower, path2()),
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            //r.poses();
+                            r.t.face(r.HiveLine, follower.pose());
+                            r.t.offset=Math.toRadians(0);
                             r.i.direction = 1;
-                            r.i.intaking=true;
-                            r.i.intake();
+                            r.i.lastdirection=1;
+                            r.i.latchopen();
+                            r.i.Transfer();
+                            //r.shoot(follower.pose());
                         })
                 ),
-                instant(()->r.i.transfering=false),
+                instant(()->r.i.Flower=true),
                 instant(()->r.i.intaking=true),
+                follow(follower, path3()),
                 race(
                         waitMs(2000),
                         infinite(() -> {
@@ -93,7 +99,7 @@ public class AutoBlue extends LinearOpMode {
                             r.i.intake();
                         })
                 ),
-                follow(follower, path3()),
+
                 waitMs(700),
                 instant(()->r.i.intaking=false),
                 instant(()->r.i.IntStop()),
@@ -119,7 +125,9 @@ public class AutoBlue extends LinearOpMode {
                 instant(()->r.i.Flower=true),
                 instant(()->r.i.intaking=true),
                 instant(()->r.i.intake()),
+                instant(()->Constants.foresightConfig.maxPathSpeed.set(0.6)),
                 follow(follower, path5()),
+                instant(()->Constants.foresightConfig.maxPathSpeed.set(1.0)),
                 waitMs(700),
                 parallel(
                         follow(follower, path6()),
