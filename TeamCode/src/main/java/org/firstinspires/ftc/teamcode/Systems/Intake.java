@@ -25,7 +25,7 @@ public class Intake {
 
     public double direction = 1,ramppos;
     public boolean Flower=false,rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
-    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.61,flowerUp = 0.1, flowerDown = 0.54;
+    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.61,flowerUp = 0.04, flowerDown = 0.54;
 
     public Intake(HardwareMap hwMap){
         intake= hwMap.get(DcMotorEx.class, "intake");
