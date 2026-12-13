@@ -17,6 +17,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.utils.Timer;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -161,6 +162,8 @@ public class AutoBlue extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
+        GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        pinpoint.resetPosAndIMU();
         follower = Constants.create(hardwareMap);
         r = new Robot(hardwareMap, follower, gamepad1, true, start);
         follower.setPose(start);

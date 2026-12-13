@@ -25,7 +25,7 @@ public class Intake {
 
     public double direction = 1,ramppos;
     public boolean Flower=false,rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
-    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.61,flowerUp = 0.04, flowerDown = 0.54;
+    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.61,flowerUp = 0.1, flowerDown = 0.54;
 
     public Intake(HardwareMap hwMap){
         intake= hwMap.get(DcMotorEx.class, "intake");
@@ -49,10 +49,10 @@ public class Intake {
         Transfering();
     }
     public void setPowerF(double power){
-        intake.setPower(power);
+        intake.setVelocity(power);
     }
     public void setPowerR(double power){
-        rearIntake.setPower(power);
+        rearIntake.setVelocity(power);
     }
     public void setPower(double power){
         intake.setPower(power);
@@ -109,11 +109,11 @@ public class Intake {
             moving = true;
             latchclose();
             if (direction == 1) {
-                setPowerF(1);
-                setPowerR(0);
+                setPowerF(2600);
+                setPowerR(-520);
             } else {
-                setPowerF(0);
-                setPowerR(1);
+                setPowerF(-520);
+                setPowerR(2600);
             }
         }
 
@@ -122,19 +122,19 @@ public class Intake {
         if(lastdirection == 1)latch.setPosition(closedpos-0.25);
         else latch.setPosition(closedpos+0.25);
     }
-  /*  public void Transfer(){
-        intaking = false;
-        transfering = true;
-        ok = true;
-        if(direction==1){
-            latch.setPosition(closedpos+0.2);
-        }
-        else{
-            latch.setPosition(closedpos-0.2);
-        }
-        Shooting();
-        timer.reset();
-    } */
+    /*  public void Transfer(){
+          intaking = false;
+          transfering = true;
+          ok = true;
+          if(direction==1){
+              latch.setPosition(closedpos+0.2);
+          }
+          else{
+              latch.setPosition(closedpos-0.2);
+          }
+          Shooting();
+          timer.reset();
+      } */
     public void Transfering(){
         if(!transfering)return;
         if(timer.seconds()>0.5 && timer.seconds()<0.6){
@@ -145,8 +145,8 @@ public class Intake {
             }
         }
         if(timer.seconds()>0.6){
-            intake.setPower(1);
-            rearIntake.setPower(1);
+            intake.setVelocity(2600);
+            rearIntake.setVelocity(2600);
         }
     }
     public void IntStop(){
@@ -164,8 +164,8 @@ public class Intake {
         moving = false;
         moveRamp = false;
         intaking = false;
-        intake.setPower(1);
-        rearIntake.setPower(1);
+        intake.setVelocity(2600);
+        rearIntake.setVelocity(2600);
     }
     public double getRP(){
         return ramp.getPosition();
