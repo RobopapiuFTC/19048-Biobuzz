@@ -42,7 +42,7 @@ public class Robot {
     public double dist, target, scalarX, distanceY,scalingY,scalarY;
 
 
-    public Robot(HardwareMap h, Follower f, Gamepad g1, boolean blue, Pose startingPose) {
+    public Robot(HardwareMap h, Follower f, Gamepad g1, Pose startingPose) {
         this.h = h;
         this.g1 = g1;
         this.f = f;

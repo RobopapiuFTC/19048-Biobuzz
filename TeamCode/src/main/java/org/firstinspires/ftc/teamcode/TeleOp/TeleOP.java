@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 
 import org.firstinspires.ftc.teamcode.Hardware.Robot;
+import org.firstinspires.ftc.teamcode.TestsAndUtilities.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
@@ -18,7 +19,7 @@ public class TeleOP extends OpMode {
 
     Robot r;
     private Follower f;
-    public static Pose startPose = new Pose(133.9405, 41.1729, Math.toRadians(90));
+    //public static Pose startPose = new Pose(133.9405, 41.1729, Math.toRadians(90));
     public Pose robotPose;
 
 
@@ -27,9 +28,9 @@ public class TeleOP extends OpMode {
     @Override
     public void init() {
         f = Constants.create(hardwareMap);
-        f.setPose(startPose);
+        f.setPose(OpModeStorage.autonomousEndPose);
         f.update();
-        r=new Robot(hardwareMap, f, gamepad1, true,startPose);
+        r=new Robot(hardwareMap, f, gamepad1,OpModeStorage.autonomousEndPose);
         r.tInit();
     }
     @Override

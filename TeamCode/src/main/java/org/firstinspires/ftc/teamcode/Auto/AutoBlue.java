@@ -22,6 +22,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Hardware.Robot;
+import org.firstinspires.ftc.teamcode.TestsAndUtilities.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
@@ -163,7 +164,7 @@ public class AutoBlue extends LinearOpMode {
         Scheduler.reset();
         GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
         follower = Constants.create(hardwareMap);
-        r = new Robot(hardwareMap, follower, gamepad1, true, start);
+        r = new Robot(hardwareMap, follower, gamepad1, start);
         follower.setPose(start);
         follower.update();
 
@@ -190,6 +191,7 @@ public class AutoBlue extends LinearOpMode {
             telemetry.update();
 
         }
+        OpModeStorage.autonomousEndPose=follower.pose();
     }
     public Path path1() {
         return Paths.line(start, point1).constant(point1);
