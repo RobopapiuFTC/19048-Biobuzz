@@ -23,13 +23,14 @@ public class Robot {
 
     public HardwareMap h;
     public Gamepad g1;
+
     public GoBildaPinpointDriver pinpoint;
     public Follower f;
     public Intake i;
     public Turret t;
     public Shooter s;
     public double distance;
-    public boolean slowmode = false;
+    public boolean slowmode = false, reverse=false;
     public double direction;
 
 
@@ -69,6 +70,7 @@ public class Robot {
     public void controls() {
         //i.direction = 1;
         slowmode = g1.right_trigger > 0.3;
+        reverse=g1.right_trigger>0.8;
         if(g1.yWasPressed()){
             i.intaking = true;
             i.moveRamp = true;
@@ -81,7 +83,7 @@ public class Robot {
             s.flywheelOffset=s.flywheelOffset+10;
         }
         if(g1.bWasPressed()){
-            f.setPose(new Pose(83,11.5,Math.toRadians(90)));
+            f.setPose(new Pose(135.21,9.01,Math.toRadians(90)));
         }
         if(g1.dpadDownWasPressed()){
             s.flywheelOffset=s.flywheelOffset-10;
@@ -111,6 +113,16 @@ public class Robot {
         //direction();
         shootTarget();
         movingGoal();
+    }
+    public void reverseIntake(){
+        if(!reverse)return;
+                else{
+            if(i.direction==1){
+                i.setPowerR(-2600);
+            }else{
+                i.setPowerF(-2600);
+            }
+        }
     }
     public void predictedPose(Pose current, Vector2D velocity) {
         predictedPose = new Pose(
@@ -155,7 +167,7 @@ public class Robot {
         f.update();
         poses();
         controls();
-
+        reverseIntake();
     }
     public void rPeriodic(){
         loop();
@@ -165,5 +177,6 @@ public class Robot {
         i.loop();
         s.loop();
         t.loop();
+
     }
 }

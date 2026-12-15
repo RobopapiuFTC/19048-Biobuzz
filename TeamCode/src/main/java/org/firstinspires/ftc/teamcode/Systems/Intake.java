@@ -25,7 +25,7 @@ public class Intake {
 
     public double direction = 1,ramppos;
     public boolean Flower=false,rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
-    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.61,flowerUp = 0.1, flowerDown = 0.54;
+    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.66,flowerUp = 0.1, flowerDown = 0.54;
 
     public Intake(HardwareMap hwMap){
         intake= hwMap.get(DcMotorEx.class, "intake");
@@ -62,8 +62,12 @@ public class Intake {
         return intake.getCurrent(CurrentUnit.AMPS);
     }
     public double getRA() {return rearIntake.getCurrent(CurrentUnit.AMPS);}
-    public void latchclose(){
-        latch.setPosition(closedpos);
+    public void latchclose() {
+        if (direction == 1) {
+            latch.setPosition(closedpos + 0.13);
+        } else {
+            latch.setPosition(closedpos - 0.13);
+        }
     }
 
     public void setMoveRamp(){
@@ -110,9 +114,9 @@ public class Intake {
             latchclose();
             if (direction == 1) {
                 setPowerF(2600);
-                setPowerR(-520);
+                setPowerR(0);
             } else {
-                setPowerF(-520);
+                setPowerF(0);
                 setPowerR(2600);
             }
         }
@@ -150,8 +154,8 @@ public class Intake {
         }
     }
     public void IntStop(){
-        intake.setPower(0);
-        rearIntake.setPower(0);
+        intake.setVelocity(0);
+        rearIntake.setVelocity(0);
     }
     public void Transfer(){
         //transfering = true;
@@ -175,7 +179,3 @@ public class Intake {
     }
 
 }
-
-
-
-

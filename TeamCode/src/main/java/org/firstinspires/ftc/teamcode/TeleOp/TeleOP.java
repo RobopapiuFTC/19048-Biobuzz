@@ -18,7 +18,7 @@ public class TeleOP extends OpMode {
 
     Robot r;
     private Follower f;
-    public static Pose startPose = new Pose(130, 8, Math.toRadians(0));
+    public static Pose startPose = new Pose(133.9405, 41.1729, Math.toRadians(90));
     public Pose robotPose;
 
 
@@ -37,7 +37,7 @@ public class TeleOP extends OpMode {
         f.update();
 
         r.rPeriodic();
-
+        r.s.flywheelOffset=-80;
         telemetry.addData("x ",r.currentPose.x());
         telemetry.addData("y ",r.currentPose.y());
         telemetry.addData("heading ",r.currentPose.heading());
