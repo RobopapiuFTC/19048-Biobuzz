@@ -30,10 +30,10 @@ public class HiveLeft extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(77.6047, 7.9584, 90);
-    private final Pose path1 = poseFactory.of(94.6411, 24.9597, 90);
-    private final Pose point2 = poseFactory.of(94.5787, 12.6964, 89.7084);
-    private final Pose point3 = poseFactory.of(94.64, 24.96, 89.7135);
+    private final Pose start = poseFactory.of(76.75840813397129, 8.65, 90);
+    private final Pose point1 = poseFactory.of(94.6656, 27.7161, 89.006);
+    private final Pose point2 = poseFactory.of(94.5356, 13.7655, 89.471);
+    private final Pose point3 = poseFactory.of(94.5336, 24.96, 89.7135);
     private final Pose point4 = poseFactory.of(134.5078, 25.2087, 90);
 
     // Autonomous routine
@@ -43,13 +43,13 @@ public class HiveLeft extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            r.t.face(r.HiveLine, follower.pose());
-                            r.t.offset = Math.toRadians(3);
+                            r.shoot(follower.pose());
+                            r.t.offset = Math.toRadians(-4);
                             r.i.direction = 1;
+                            r.s.flywheelOffset=-45;
                             r.i.lastdirection = 1;
                             r.i.latchopen();
                             r.i.Transfer();
-                            //r.shoot(follower.pose());
                         })
                 ),
                 instant(()->r.i.latchclose()),
@@ -62,13 +62,13 @@ public class HiveLeft extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            r.t.face(r.HiveLine, follower.pose());
-                            r.t.offset = Math.toRadians(3);
-                            r.i.direction = 1;
-                            r.i.lastdirection = 1;
+                            r.shoot(follower.pose());
+                            r.t.offset = Math.toRadians(-4);
+                            r.s.flywheelOffset=-40;
+                            r.i.direction = -1;
+                            r.i.lastdirection = -1;
                             r.i.latchopen();
                             r.i.Transfer();
-                            //r.shoot(follower.pose());
                         })
                 ),
                 instant(()->r.i.latchclose()),
@@ -86,7 +86,7 @@ public class HiveLeft extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-        r = new Robot(hardwareMap, follower, gamepad1, true, start);
+        r = new Robot(hardwareMap, follower, gamepad1, start);
 
         waitForStart();
         schedule(autoRoutine());
@@ -115,11 +115,11 @@ public class HiveLeft extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).constant(path1);
+        return Paths.line(start, point1).constant(point1);
     }
 
     public Path path2() {
-        return Paths.line(path1, point2).reverseTangent();
+        return Paths.line(point1, point2).reverseTangent();
     }
 
     public Path path3() {

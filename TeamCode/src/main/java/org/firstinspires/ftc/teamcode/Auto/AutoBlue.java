@@ -40,7 +40,7 @@ public class AutoBlue extends LinearOpMode {
     private final Pose point3 = poseFactory.of(131.7956, 118.2347, 90);
     private final Pose point4 = poseFactory.of(135.4678, 131.8584, 90);
     private final Pose point5 = poseFactory.of(127.5079, 117.9983, 90);
-    private final Pose point6 = poseFactory.of(94.5593, 21.586, 71.1323);
+    private final Pose point6 = poseFactory.of(94.5593, 14.2655, 71.1323);
     private final Pose point7 = poseFactory.of(94.6656, 27.7161, 89.006);
     private final Pose point8 = poseFactory.of(94.5356, 13.7655, 89.471);
     private final Pose point9 = poseFactory.of(119.3567, 94.5467, -107.0534);
@@ -58,45 +58,45 @@ public class AutoBlue extends LinearOpMode {
 
     public Command autoRoutine() {
         return sequential(
-                // instant(()->r.t.face(r.HiveLine, follower.pose())),
-
                 waitMs(750),
                 race(
                         waitMs(1200),
                         infinite(() -> {
-                            r.t.face(r.HiveLine, follower.pose());
+                            r.shoot(follower.pose());
                             r.t.offset = Math.toRadians(0);
                             r.i.direction = 1;
+                            r.s.flywheelOffset=-16;
                             r.i.lastdirection = 1;
                             r.i.latchopen();
                             r.i.Transfer();
-                            //r.shoot(follower.pose());
                         })
                 ),
                 instant(()->r.i.latchclose()),
                 follow(follower, path1()),
                 instant(() -> r.i.intaking = true),
-                instant(()->r.s.flywheelOffset=-20),
                 follow(follower, path2()),
+                waitMs(100),
                 follow(follower,path3()),
+                waitMs(100),
                 follow(follower,path4()),
+                waitMs(100),
                 follow(follower,path5()),
+                waitMs(100),
                 follow(follower,path6()),
-                instant(()->follower.holdEnd.set(false)),
-                waitMs(400),
+                parallel(
+                waitMs(1200),
                 race(
                         waitMs(1200),
                         infinite(() -> {
-                            r.t.face(r.HiveLine, follower.pose());
-                            r.t.offset = Math.toRadians(0);
+                            r.shoot(follower.pose());
+                            r.t.offset = Math.toRadians(-3);
                             r.i.direction = 1;
                             r.i.lastdirection = 1;
                             r.i.latchopen();
                             r.i.Transfer();
-                            //r.shoot(follower.pose());
                         })
-                ),
-                instant(()->follower.holdEnd.set(true)),
+                )
+                        ),
                 follow(follower,path7()),
                 instant(() -> r.i.Flower = true),
                 instant(() -> r.i.intaking = true),
@@ -109,13 +109,12 @@ public class AutoBlue extends LinearOpMode {
                 race(
                         waitMs(2000),
                         infinite(() -> {
-                            //r.poses();
+                            r.shoot(follower.pose());
                             r.i.direction = -1;
                             r.t.offset = Math.toRadians(3);
                             r.i.lastdirection = -1;
                             r.i.latchopen();
                             r.i.transfering = true;
-                            //r.shoot(follower.pose());
                         })
                 ),
                 parallel(
@@ -143,13 +142,14 @@ public class AutoBlue extends LinearOpMode {
                 race(
                         waitMs(2500),
                         infinite(() -> {
-                            //r.poses();
+
+                            r.shoot(follower.pose());
                             r.i.direction = -1;
                             r.t.offset = Math.toRadians(0);
                             r.i.lastdirection = -1;
                             r.i.latchopen();
                             r.i.transfering = true;
-                            //r.shoot(follower.pose());
+
                         })
                 ),
                 instant(() -> r.i.IntStop()),

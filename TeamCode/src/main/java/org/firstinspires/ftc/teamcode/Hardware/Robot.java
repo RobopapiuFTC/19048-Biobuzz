@@ -3,9 +3,12 @@ package org.firstinspires.ftc.teamcode.Hardware;
 
 import static com.pedropathing.utils.Utils.clamp;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
 import static java.lang.Math.abs;
 
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
 import com.pedropathing.utils.Timer;
@@ -60,8 +63,23 @@ public class Robot {
     }
     public void drive() {
         if (slowmode) {
+           /* DrivePowers powers = ManualDrive.fieldCentric(
+                    g1.left_stick_y*0.3,
+                    g1.left_stick_x*0.3,
+                    -g1.right_stick_x*0.3,
+                    f.pose().heading()
+            );*/
             f.manual(-g1.left_stick_y * 0.3, -g1.left_stick_x * 0.3, -g1.right_stick_x * 0.3);
-        } else f.manual(-g1.left_stick_y, -g1.left_stick_x, -g1.right_stick_x);
+        } else{
+            /*DrivePowers powers = ManualDrive.fieldCentric(
+                    g1.left_stick_y,
+                    g1.left_stick_x,
+                    -g1.right_stick_x,
+                    f.pose().heading()
+            );*/
+            //f.manual(powers);
+            f.manual(-g1.left_stick_y, -g1.left_stick_x, -g1.right_stick_x);
+        }
     }
 
     public double getShooterVelocity(){
@@ -70,7 +88,7 @@ public class Robot {
     public void controls() {
         //i.direction = 1;
         slowmode = g1.right_trigger > 0.3;
-        reverse=g1.right_trigger>0.8;
+        reverse=g1.left_trigger>0.8;
         if(g1.yWasPressed()){
             i.intaking = true;
             i.moveRamp = true;
@@ -91,9 +109,7 @@ public class Robot {
         if(g1.dpadLeftWasPressed()){
             t.offset -= Math.toRadians(1);
         }
-        if(g1.dpadRightWasPressed()){
-            t.offset += Math.toRadians(1);
-        }
+
         if(g1.xWasPressed()){
             i.intaking = false;
             i.IntStop();
@@ -119,7 +135,7 @@ public class Robot {
                 else{
             if(i.direction==1){
                 i.setPowerR(-2600);
-            }else{
+            }else if(i.direction==-1){
                 i.setPowerF(-2600);
             }
         }

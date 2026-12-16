@@ -54,7 +54,7 @@ public class Park extends LinearOpMode {
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
-            r=new Robot(hardwareMap,follower,gamepad1, true, start);
+            r=new Robot(hardwareMap,follower,gamepad1,   start);
             r.s.loop();
             r.i.loop();
             r.t.loop();

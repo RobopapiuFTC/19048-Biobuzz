@@ -64,9 +64,10 @@ public class Intake {
     public double getRA() {return rearIntake.getCurrent(CurrentUnit.AMPS);}
     public void latchclose() {
         if (direction == 1) {
-            latch.setPosition(closedpos + 0.13);
+            latch.setPosition(closedpos + 0.06
+            );
         } else {
-            latch.setPosition(closedpos - 0.13);
+            latch.setPosition(closedpos - 0.6);
         }
     }
 
