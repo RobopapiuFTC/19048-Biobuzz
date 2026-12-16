@@ -39,8 +39,8 @@ public class AutoBlue extends LinearOpMode {
     private final Pose point2 = poseFactory.of(133.1942, 132.1, 90);
     private final Pose point3 = poseFactory.of(131.7956, 118.2347, 90);
     private final Pose point4 = poseFactory.of(135.4678, 131.8584, 90);
-    private final Pose point5 = poseFactory.of(127.5079, 117.9983, 90);
-    private final Pose point6 = poseFactory.of(94.5593, 14.2655, 71.1323);
+    private final Pose point5 = poseFactory.of(117.9473, 98.0748, 90);
+    private final Pose point6 = poseFactory.of(117.0273, 8.8322, 89.4093);
     private final Pose point7 = poseFactory.of(94.6656, 27.7161, 89.006);
     private final Pose point8 = poseFactory.of(94.5356, 13.7655, 89.471);
     private final Pose point9 = poseFactory.of(119.3567, 94.5467, -107.0534);
@@ -74,11 +74,11 @@ public class AutoBlue extends LinearOpMode {
                 instant(()->r.i.latchclose()),
                 follow(follower, path1()),
                 instant(() -> r.i.intaking = true),
-                follow(follower, path2()),
+                follow(follower, path2()).raceWith(1200),
                 waitMs(100),
                 follow(follower,path3()),
                 waitMs(100),
-                follow(follower,path4()),
+                follow(follower,path4()).raceWith(1200),
                 waitMs(100),
                 follow(follower,path5()),
                 waitMs(100),
@@ -218,7 +218,7 @@ public class AutoBlue extends LinearOpMode {
     }
 
     public Path path7() {
-        return Paths.line(point6, point7).tangent();
+        return Paths.line(point6, point7).constant(point7);
     }
 
     public Path path8() {

@@ -89,6 +89,10 @@ public class Robot {
         //i.direction = 1;
         slowmode = g1.right_trigger > 0.3;
         reverse=g1.left_trigger>0.8;
+        if(i.Flower){
+            i.direction=-1;
+            i.lastdirection=-1
+        }
         if(g1.yWasPressed()){
             i.intaking = true;
             i.moveRamp = true;
