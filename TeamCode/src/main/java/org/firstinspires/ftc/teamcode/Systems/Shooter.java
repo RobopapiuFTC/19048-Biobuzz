@@ -20,7 +20,8 @@ import org.firstinspires.ftc.teamcode.TestsAndUtilities.ShotSample;
 @Config
 public class Shooter {
 
-    public static double kS = 0.106135, kV = 0.00033, kP = 0.004;
+    //public static double kS = 0.106135, kV = 0.00033, kP = 0.004;
+    public static double kS = 0.14, kV = 0.0003875, kP = 0.004;
     public static double tof = 0.25;
     public boolean activated;
     double t;
@@ -31,15 +32,17 @@ public class Shooter {
     double anglemax = 0.85;
     public double flywheelOffset=0;
     public static List<ShotSample> samples = Arrays.asList(
-            new ShotSample(20, 1200, 0.63, 0.85),
-            new ShotSample(25, 1300, 0.63, 0.85),
-            new ShotSample(30, 1350, 0.63, 0.85),
-            new ShotSample(35, 1350, 0.63, 0.85),
-            new ShotSample(40, 1400+170, 0.63, 0.85),
-            new ShotSample(45, 1500+170, 0.55, 0.85),
-            new ShotSample(50, 1600, 0.55, 0.85),
-            new ShotSample(55, 1750, 0.58, 0.85),
-            new ShotSample(60, 1800, 0.58, 0.85)
+            new ShotSample(20, 1150, 0.63, 0.85),
+            new ShotSample(25, 1250, 0.63, 0.85),
+            new ShotSample(30, 1300, 0.63, 0.85),
+            new ShotSample(35, 1300, 0.63, 0.85),
+            new ShotSample(40, 1300, 0.63, 0.85),
+            new ShotSample(45, 1400, 0.55, 0.85),
+            new ShotSample(50, 1450, 0.55, 0.85),
+            new ShotSample(55, 1550, 0.58, 0.85),
+            new ShotSample(60, 1600, 0.58, 0.85),
+            new ShotSample(85, 1750, 0.58, 0.85)
+
     );
 
     public Shooter(HardwareMap h) {

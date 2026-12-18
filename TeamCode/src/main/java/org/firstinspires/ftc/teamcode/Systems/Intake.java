@@ -25,7 +25,7 @@ public class Intake {
 
     public double direction = 1,ramppos;
     public boolean Flower=false,rampMove=false, on=false,latchopen, moveRamp=true,intaking=true,moving = true, ramping = true,ok=false,transfering=false;
-    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.66,flowerUp = 0.1, flowerDown = 0.54;
+    public double rampposition, latchclosedpos,lastdirection,closedpos=0.83,rampFront=0.28,rampBack = 0.66,flowerUp = 0, flowerDown = 0.54;
 
     public Intake(HardwareMap hwMap){
         intake= hwMap.get(DcMotorEx.class, "intake");
@@ -43,10 +43,7 @@ public class Intake {
     }
     public void loop(){
         Flowering();
-        setRamp();
-        setMoveRamp();
         intake();
-        Transfering();
     }
     public void setPowerF(double power){
         intake.setVelocity(power);
@@ -67,7 +64,7 @@ public class Intake {
             latch.setPosition(closedpos + 0.06
             );
         } else {
-            latch.setPosition(closedpos - 0.6);
+            latch.setPosition(closedpos - 0.06);
         }
     }
 
@@ -114,17 +111,19 @@ public class Intake {
             moving = true;
             latchclose();
             if (direction == 1) {
+                ramp.setPosition(rampFront);
                 setPowerF(2600);
-                setPowerR(0);
+                setPowerR(-1200);
             } else {
-                setPowerF(0);
+                ramp.setPosition(rampBack);
+                setPowerF(-1200);
                 setPowerR(2600);
             }
         }
 
     }
     public void latchopen(){
-        if(lastdirection == 1)latch.setPosition(closedpos-0.25);
+        if(direction == 1)latch.setPosition(closedpos-0.25);
         else latch.setPosition(closedpos+0.25);
     }
     /*  public void Transfer(){
@@ -169,6 +168,12 @@ public class Intake {
         moving = false;
         moveRamp = false;
         intaking = false;
+        if(direction == 1){
+            ramp.setPosition(rampFront);
+        }
+        else{
+            ramp.setPosition(rampBack);
+        }
         intake.setVelocity(2600);
         rearIntake.setVelocity(2600);
     }

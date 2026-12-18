@@ -46,7 +46,7 @@ public class HiveLeft extends LinearOpMode {
                             r.shoot(follower.pose());
                             r.t.offset = Math.toRadians(-4);
                             r.i.direction = 1;
-                            r.s.flywheelOffset=-45;
+                            r.s.flywheelOffset=-50;
                             r.i.lastdirection = 1;
                             r.i.latchopen();
                             r.i.Transfer();
@@ -64,7 +64,7 @@ public class HiveLeft extends LinearOpMode {
                         infinite(() -> {
                             r.shoot(follower.pose());
                             r.t.offset = Math.toRadians(-4);
-                            r.s.flywheelOffset=-40;
+                            r.s.flywheelOffset=-50;
                             r.i.direction = -1;
                             r.i.lastdirection = -1;
                             r.i.latchopen();
@@ -86,7 +86,7 @@ public class HiveLeft extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-        r = new Robot(hardwareMap, follower, gamepad1, start);
+        r = new Robot(hardwareMap, follower, gamepad1, start,true);
 
         waitForStart();
         schedule(autoRoutine());

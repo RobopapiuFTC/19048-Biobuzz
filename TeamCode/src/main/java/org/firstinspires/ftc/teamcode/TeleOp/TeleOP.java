@@ -30,7 +30,7 @@ public class TeleOP extends OpMode {
         f = Constants.create(hardwareMap);
         f.setPose(OpModeStorage.autonomousEndPose);
         f.update();
-        r=new Robot(hardwareMap, f, gamepad1,OpModeStorage.autonomousEndPose);
+        r=new Robot(hardwareMap, f, gamepad1,OpModeStorage.autonomousEndPose,false);
         r.tInit();
     }
     @Override
@@ -38,7 +38,6 @@ public class TeleOP extends OpMode {
         f.update();
 
         r.rPeriodic();
-        r.s.flywheelOffset=-80;
         telemetry.addData("x ",r.currentPose.x());
         telemetry.addData("y ",r.currentPose.y());
         telemetry.addData("heading ",r.currentPose.heading());

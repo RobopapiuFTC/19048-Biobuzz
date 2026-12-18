@@ -43,9 +43,9 @@ public class AutoBlue extends LinearOpMode {
     private final Pose point6 = poseFactory.of(117.0273, 8.8322, 89.4093);
     private final Pose point7 = poseFactory.of(94.6656, 27.7161, 89.006);
     private final Pose point8 = poseFactory.of(94.5356, 13.7655, 89.471);
-    private final Pose point9 = poseFactory.of(119.3567, 94.5467, -107.0534);
-    private final Pose point10 = poseFactory.of(125.9088, 94.5177, -179.6826);
-    private final Pose point11Start = poseFactory.of(126.7588, 94.5877, 170);
+    private final Pose point9 = poseFactory.of(119.9088, 94.5167, -107.0534);
+    private final Pose point10 = poseFactory.of(126.76, 94.5177, 180);
+    private final Pose point11Start = poseFactory.of(119.9088, 94.5177, 180);
     private final Pose point11 = poseFactory.of(102.2521, 132.9806, 90);
     private final Pose point12 = poseFactory.of(133.9405, 41.1729, 90);
 
@@ -63,9 +63,9 @@ public class AutoBlue extends LinearOpMode {
                         waitMs(1200),
                         infinite(() -> {
                             r.shoot(follower.pose());
-                            r.t.offset = Math.toRadians(0);
+                            //r.t.offset = Math.toRadians(-3);
                             r.i.direction = 1;
-                            r.s.flywheelOffset=-16;
+                            r.s.flywheelOffset=-30;
                             r.i.lastdirection = 1;
                             r.i.latchopen();
                             r.i.Transfer();
@@ -74,14 +74,13 @@ public class AutoBlue extends LinearOpMode {
                 instant(()->r.i.latchclose()),
                 follow(follower, path1()),
                 instant(() -> r.i.intaking = true),
-                follow(follower, path2()).raceWith(1200),
+                follow(follower, path2()).raceWith(waitMs(1200)),
                 waitMs(100),
                 follow(follower,path3()),
                 waitMs(100),
-                follow(follower,path4()).raceWith(1200),
+                follow(follower,path4()).raceWith(waitMs(1200)),
                 waitMs(100),
                 follow(follower,path5()),
-                waitMs(100),
                 follow(follower,path6()),
                 parallel(
                 waitMs(1200),
@@ -89,32 +88,37 @@ public class AutoBlue extends LinearOpMode {
                         waitMs(1200),
                         infinite(() -> {
                             r.shoot(follower.pose());
-                            r.t.offset = Math.toRadians(-3);
+                           // r.t.offset = Math.toRadians(0);
                             r.i.direction = 1;
                             r.i.lastdirection = 1;
+                            r.s.flywheelOffset=-50;
                             r.i.latchopen();
                             r.i.Transfer();
                         })
                 )
                         ),
+                instant(()->{
+                    r.i.intaking = false;
+                    r.i.latchclose();
+                    r.i.setPowerF(-2000);
+                    r.i.ramp.setPosition(r.i.rampBack);
+                    r.i.direction = -1;
+                    r.i.lastdirection = -1;
+                }),
                 follow(follower,path7()),
                 instant(() -> r.i.Flower = true),
                 instant(() -> r.i.intaking = true),
                 follow(follower, path8()),
-                instant(()->
-                {r.i.direction=-1;
-                    r.i.lastdirection=-1;}
-                ),
-                waitMs(700),
                 race(
                         waitMs(2000),
                         infinite(() -> {
                             r.shoot(follower.pose());
                             r.i.direction = -1;
-                            r.t.offset = Math.toRadians(3);
+                          //  r.t.offset = Math.toRadians(3);
                             r.i.lastdirection = -1;
                             r.i.latchopen();
-                            r.i.transfering = true;
+                            r.s.flywheelOffset=-10;
+                            r.i.Transfer();
                         })
                 ),
                 parallel(
@@ -127,31 +131,27 @@ public class AutoBlue extends LinearOpMode {
                 ),
                 instant(() -> r.i.Flower = true),
                 instant(() -> r.i.intaking = true),
+                instant(() -> r.i.direction = -1),
                 instant(() -> Constants.foresightConfig.maxPathSpeed.set(0.5)),
-                follow(follower, path10()).raceWith(waitMs(1500)),
+                follow(follower, path10()).raceWith(waitMs(3000)),
                 instant(() -> Constants.foresightConfig.maxPathSpeed.set(1.0)),
-                waitMs(700),
-                parallel(
-                        follow(follower, path11()),
-                        sequential(
-                                waitMs(500),
-                                instant(() -> r.i.Flower = false),
-                                instant(() -> r.i.intaking = false)
-                        )
-                ),
+                waitMs(1500),
+                follow(follower, path11()).raceWith(waitMs(3000)),
                 race(
                         waitMs(2500),
                         infinite(() -> {
 
                             r.shoot(follower.pose());
                             r.i.direction = -1;
-                            r.t.offset = Math.toRadians(0);
+                           // r.t.offset = Math.toRadians(-7);
                             r.i.lastdirection = -1;
+                            r.s.flywheelOffset = -30;
                             r.i.latchopen();
                             r.i.transfering = true;
 
                         })
                 ),
+                instant(() -> r.i.Flower = false),
                 instant(() -> r.i.IntStop()),
                 instant(()->r.i.latchclose()),
                 instant(() -> r.i.transfering = false),
@@ -164,7 +164,7 @@ public class AutoBlue extends LinearOpMode {
         Scheduler.reset();
         GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
         follower = Constants.create(hardwareMap);
-        r = new Robot(hardwareMap, follower, gamepad1, start);
+        r = new Robot(hardwareMap, follower, gamepad1, start,true);
         follower.setPose(start);
         follower.update();
 
@@ -180,7 +180,6 @@ public class AutoBlue extends LinearOpMode {
             r.t.loop();
             r.poses();
             r.shoot(follower.pose());
-            r.s.flywheelOffset=-50;
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
@@ -234,7 +233,7 @@ public class AutoBlue extends LinearOpMode {
     }
 
     public Path path11() {
-        return Paths.line(point11Start, point11).linear(point11Start, point11);
+        return Paths.line(point10, point11).linear(point10, point11);
     }
 
     public Path path12() {

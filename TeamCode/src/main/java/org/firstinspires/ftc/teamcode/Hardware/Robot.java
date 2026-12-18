@@ -39,18 +39,20 @@ public class Robot {
 
     public Pose HivePark = new Pose(84,64,Math.toRadians(90));
     public Pose HiveLine = new Pose(84, 80, Math.toRadians(270));
+    public static boolean auto = false;
     public static boolean sotm = false;
     public static double tof = 0.25;
     public static Pose currentPose,goalPose,startingPose,endPose,predictedPose,movingPose;
     public double dist, target, scalarX, distanceY,scalingY,scalarY;
 
 
-    public Robot(HardwareMap h, Follower f, Gamepad g1, Pose startingPose) {
+    public Robot(HardwareMap h, Follower f, Gamepad g1, Pose startingPose,boolean auto) {
         this.h = h;
         this.g1 = g1;
         this.f = f;
+        this.auto = auto;
         i = new Intake(this.h);
-        t = new Turret(this.h, true);
+        t = new Turret(this.h, auto);
         s=new Shooter(this.h);
         this.startingPose = startingPose;
         pinpoint = h.get(GoBildaPinpointDriver.class, "pinpoint");
@@ -91,27 +93,37 @@ public class Robot {
         reverse=g1.left_trigger>0.8;
         if(i.Flower){
             i.direction=-1;
-            i.lastdirection=-1
+            i.lastdirection=-1;
         }
         if(g1.yWasPressed()){
             i.intaking = true;
             i.moveRamp = true;
             i.transfering = false;
         }
-        if(g1.leftBumperWasPressed()){
+        if(g1.leftBumperWasPressed() && !g1.b){
             i.direction=-i.direction;
+            i.lastdirection = i.direction;
         }
         if(g1.dpadUpWasPressed()){
-            s.flywheelOffset=s.flywheelOffset+10;
+            s.flywheelOffset+=10;
         }
-        if(g1.bWasPressed()){
-            f.setPose(new Pose(135.21,9.01,Math.toRadians(90)));
+        if(g1.bWasPressed() && !g1.left_bumper && !g1.right_bumper){
+            f.setPose(new Pose(135.21,9.01,Math.toRadians(270)));
+        }
+        if(g1.b && g1.leftBumperWasPressed()){
+            f.setPose(new Pose(84.7,9,Math.toRadians(270)));
+        }
+        if(g1.b && g1.rightBumperWasPressed()){
+            f.setPose(new Pose(88.4,132.9,Math.toRadians(90)));
         }
         if(g1.dpadDownWasPressed()){
-            s.flywheelOffset=s.flywheelOffset-10;
+            s.flywheelOffset-=10;
         }
         if(g1.dpadLeftWasPressed()){
             t.offset -= Math.toRadians(1);
+        }
+        if(g1.dpadRightWasPressed()){
+            t.offset += Math.toRadians(1);
         }
 
         if(g1.xWasPressed()){
@@ -122,7 +134,7 @@ public class Robot {
             i.Transfer();
         }
 
-        if(g1.rightBumperWasPressed()){
+        if(g1.rightBumperWasPressed() && !g1.b){
             i.Flower=!i.Flower;
         }
 
